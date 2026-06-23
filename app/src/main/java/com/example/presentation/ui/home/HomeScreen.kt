@@ -36,7 +36,8 @@ fun HomeScreen(
     videoRepository: VideoRepository,
     authRepository: AuthRepository,
     onVideoClick: (String) -> Unit,
-    onProfileClick: () -> Unit = {}
+    onProfileClick: () -> Unit = {},
+    onSearchClick: () -> Unit = {}
 ) {
     val categories by videoRepository.getCategories().collectAsState(initial = emptyList())
     val shorts by videoRepository.getHomeFeed(isShort = true).collectAsState(initial = emptyList())
@@ -72,7 +73,7 @@ fun HomeScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { }) {
+                    IconButton(onClick = onSearchClick) {
                         Icon(Icons.Default.Search, contentDescription = "Search", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Box(

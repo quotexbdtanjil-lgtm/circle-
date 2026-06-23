@@ -89,6 +89,18 @@ fun CircleApp(container: AppContainer) {
                     },
                     onProfileClick = {
                         navController.navigate("profile")
+                    },
+                    onSearchClick = {
+                        navController.navigate("search")
+                    }
+                )
+            }
+            composable("search") {
+                com.example.presentation.ui.search.SearchScreen(
+                    videoRepository = container.videoRepository,
+                    onBackClick = { navController.popBackStack() },
+                    onVideoClick = { videoId ->
+                        navController.navigate("video/$videoId")
                     }
                 )
             }
