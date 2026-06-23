@@ -78,7 +78,7 @@ fun SignupScreen(authRepository: AuthRepository, onSignupSuccess: () -> Unit, on
                     placeholder = { Text("First Name", color = Color.Gray) },
                     modifier = Modifier
                         .weight(1f)
-                        .height(48.dp),
+                        .height(56.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color(0xFFE2E8F0),
@@ -96,7 +96,7 @@ fun SignupScreen(authRepository: AuthRepository, onSignupSuccess: () -> Unit, on
                     placeholder = { Text("Last Name", color = Color.Gray) },
                     modifier = Modifier
                         .weight(1f)
-                        .height(48.dp),
+                        .height(56.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         unfocusedBorderColor = Color(0xFFE2E8F0),
@@ -117,7 +117,7 @@ fun SignupScreen(authRepository: AuthRepository, onSignupSuccess: () -> Unit, on
                 placeholder = { Text("Email address", color = Color.Gray) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -138,7 +138,7 @@ fun SignupScreen(authRepository: AuthRepository, onSignupSuccess: () -> Unit, on
                 placeholder = { Text("Password", color = Color.Gray) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -171,7 +171,7 @@ fun SignupScreen(authRepository: AuthRepository, onSignupSuccess: () -> Unit, on
                 placeholder = { Text("Confirm Password", color = Color.Gray) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),

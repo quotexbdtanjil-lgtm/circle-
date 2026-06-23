@@ -73,7 +73,7 @@ fun LoginScreen(authRepository: AuthRepository, onLoginSuccess: () -> Unit, onNa
                 placeholder = { Text("Email address", color = Color.Gray) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -94,7 +94,7 @@ fun LoginScreen(authRepository: AuthRepository, onLoginSuccess: () -> Unit, onNa
                 placeholder = { Text("Password", color = Color.Gray) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(48.dp),
+                    .height(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
