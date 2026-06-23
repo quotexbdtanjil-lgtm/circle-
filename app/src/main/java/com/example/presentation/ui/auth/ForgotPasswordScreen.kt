@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -97,11 +98,13 @@ fun ForgotPasswordScreen(
                         placeholder = { Text("Email address", color = Color.Gray) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(56.dp)
+                            .shadow(elevation = 2.dp, shape = RoundedCornerShape(12.dp), ambientColor = Color.Black.copy(alpha = 0.1f), spotColor = Color.Black.copy(alpha = 0.1f)),
                         shape = RoundedCornerShape(12.dp),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                        singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            unfocusedBorderColor = Color(0xFFE2E8F0),
+                            unfocusedBorderColor = Color.Black.copy(alpha = 0.1f),
                             focusedBorderColor = Color.Black,
                             unfocusedContainerColor = Color.White,
                             focusedContainerColor = Color.White,
@@ -132,7 +135,7 @@ fun ForgotPasswordScreen(
                                             .size(48.dp)
                                             .border(
                                                 width = if (isFocused) 2.dp else 1.dp,
-                                                color = if (isFocused) Color.Black else Color(0xFFE2E8F0),
+                                                color = if (isFocused) Color.Black else Color.Black.copy(alpha = 0.3f),
                                                 shape = RoundedCornerShape(8.dp)
                                             ),
                                         contentAlignment = Alignment.Center
@@ -156,12 +159,14 @@ fun ForgotPasswordScreen(
                         placeholder = { Text("New Password", color = Color.Gray) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(56.dp)
+                            .shadow(elevation = 2.dp, shape = RoundedCornerShape(12.dp), ambientColor = Color.Black.copy(alpha = 0.1f), spotColor = Color.Black.copy(alpha = 0.1f)),
                         shape = RoundedCornerShape(12.dp),
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            unfocusedBorderColor = Color(0xFFE2E8F0),
+                            unfocusedBorderColor = Color.Black.copy(alpha = 0.1f),
                             focusedBorderColor = Color.Black,
                             unfocusedContainerColor = Color.White,
                             focusedContainerColor = Color.White,
@@ -176,12 +181,14 @@ fun ForgotPasswordScreen(
                         placeholder = { Text("Confirm Password", color = Color.Gray) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(56.dp),
+                            .height(56.dp)
+                            .shadow(elevation = 2.dp, shape = RoundedCornerShape(12.dp), ambientColor = Color.Black.copy(alpha = 0.1f), spotColor = Color.Black.copy(alpha = 0.1f)),
                         shape = RoundedCornerShape(12.dp),
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        singleLine = true,
                         colors = OutlinedTextFieldDefaults.colors(
-                            unfocusedBorderColor = Color(0xFFE2E8F0),
+                            unfocusedBorderColor = Color.Black.copy(alpha = 0.1f),
                             focusedBorderColor = Color.Black,
                             unfocusedContainerColor = Color.White,
                             focusedContainerColor = Color.White,

@@ -84,8 +84,12 @@ fun CircleApp(container: AppContainer) {
                 HomeScreen(
                     videoRepository = container.videoRepository,
                     authRepository = container.authRepository,
-                    onVideoClick = { videoId ->
-                        navController.navigate("video/$videoId")
+                    onVideoClick = { video ->
+                        if (video.isShort) {
+                            navController.navigate("shorts?videoId=${video.id}")
+                        } else {
+                            navController.navigate("video/${video.id}")
+                        }
                     },
                     onProfileClick = {
                         navController.navigate("profile")
@@ -99,8 +103,12 @@ fun CircleApp(container: AppContainer) {
                 com.example.presentation.ui.search.SearchScreen(
                     videoRepository = container.videoRepository,
                     onBackClick = { navController.popBackStack() },
-                    onVideoClick = { videoId ->
-                        navController.navigate("video/$videoId")
+                    onVideoClick = { video ->
+                        if (video.isShort) {
+                            navController.navigate("shorts?videoId=${video.id}")
+                        } else {
+                            navController.navigate("video/${video.id}")
+                        }
                     }
                 )
             }
@@ -123,8 +131,12 @@ fun CircleApp(container: AppContainer) {
                     onBack = { navController.popBackStack() }
                 )
             }
-            composable("shorts") {
-                ShortsScreen(videoRepository = container.videoRepository)
+            composable(
+                "shorts?videoId={videoId}",
+                arguments = listOf(androidx.navigation.navArgument("videoId") { nullable = true })
+            ) { backStackEntry ->
+                val videoId = backStackEntry.arguments?.getString("videoId")
+                ShortsScreen(videoRepository = container.videoRepository, initialVideoId = videoId)
             }
             composable("upload") {
                 UploadScreen(videoRepository = container.videoRepository)

@@ -23,20 +23,19 @@ import com.example.presentation.components.VideoPlayer
 @Composable
 fun VideoDetailsScreen(videoId: String, videoRepository: VideoRepository, onBack: () -> Unit) {
     // In a real app we'd fetch the exact video, for now we find it dynamically in feed
-    val shorts by videoRepository.getHomeFeed(false).collectAsState(initial = emptyList())
-    val video = shorts.find { it.id == videoId }
-
-    if (video == null) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
-        return
-    }
+    val feed by videoRepository.getHomeFeed(false).collectAsState(initial = emptyList())
+    val video = feed.find { it.id == videoId }
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // Video Player Header Area
         Box(modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).background(Color.Black)) {
-            VideoPlayer(videoUrl = video.url, modifier = Modifier.fillMaxSize())
+            if (video != null) {
+                VideoPlayer(videoUrl = video.url, modifier = Modifier.fillMaxSize())
+            } else {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = Color.White)
+                }
+            }
             
             IconButton(
                 onClick = onBack, 
@@ -56,75 +55,76 @@ fun VideoDetailsScreen(videoId: String, videoRepository: VideoRepository, onBack
         }
 
         LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
-            item {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(video.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("${video.views}K views • 2 days ago", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    
-                    Spacer(modifier = Modifier.height(16.dp))
-                    
-                    // Creator Info
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(modifier = Modifier.size(40.dp).clip(CircleShape).background(Color.Gray))
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(video.creatorName, fontWeight = FontWeight.Bold)
-                            Text("120K followers", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (video != null) {
+                item {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text(video.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text("${video.views}K views • 2 days ago", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        
+                        Spacer(modifier = Modifier.height(16.dp))
+                        
+                        // Creator Info
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(modifier = Modifier.size(40.dp).clip(CircleShape).background(Color.Gray))
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(video.creatorName, fontWeight = FontWeight.Bold)
+                                Text("120K followers", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Button(onClick = {}) {
+                                Text("Follow")
+                            }
                         }
-                        Button(onClick = {}) {
-                            Text("Follow")
-                        }
-                    }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                    // Buttons Horizontal Scroll
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        ActionButton(icon = Icons.Default.ThumbUp, label = "Like")
-                        ActionButton(icon = Icons.Default.ThumbDown, label = "Dislike")
-                        ActionButton(icon = Icons.Default.Share, label = "Share")
-                        ActionButton(icon = Icons.Default.Download, label = "Download")
-                        ActionButton(icon = Icons.Default.Bookmark, label = "Save")
-                    }
-                    
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Divider()
-                    
-                    // Comments Preview
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column {
-                            Text("Comments 142", fontWeight = FontWeight.Bold)
-                            Text("Great tutorial! Keep it up.", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        // Buttons Horizontal Scroll
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            ActionButton(icon = Icons.Default.ThumbUp, label = "Like")
+                            ActionButton(icon = Icons.Default.ThumbDown, label = "Dislike")
+                            ActionButton(icon = Icons.Default.Share, label = "Share")
+                            ActionButton(icon = Icons.Default.Download, label = "Download")
+                            ActionButton(icon = Icons.Default.Bookmark, label = "Save")
                         }
-                        Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Expand Comments")
+                        
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Divider()
+                        
+                        // Comments Preview
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text("Comments 142", fontWeight = FontWeight.Bold)
+                                Text("Great tutorial! Keep it up.", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Expand Comments")
+                        }
+                        Divider()
                     }
-                    Divider()
                 }
             }
             
             item {
                 Text(
-                    "Recommended",
+                    "Related Videos",
                     modifier = Modifier.padding(16.dp),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
             
-            // Re-use long video cards
-            items(shorts.size) { index ->
-                val recommendedVideo = shorts[index]
-                if (recommendedVideo.id != video.id) {
+            items(feed.size) { index ->
+                val recommendedVideo = feed[index]
+                if (video == null || recommendedVideo.id != video.id) {
                     LongVideoCard(recommendedVideo)
                 }
             }

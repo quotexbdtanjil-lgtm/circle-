@@ -7,6 +7,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -29,10 +30,34 @@ import com.example.presentation.components.VideoPlayer
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ShortsScreen(videoRepository: VideoRepository) {
+fun ShortsScreen(videoRepository: VideoRepository, initialVideoId: String? = null) {
     val shorts by videoRepository.getHomeFeed(isShort = true).collectAsState(initial = emptyList())
     
-    val pagerState = rememberPagerState(pageCount = { shorts.size })
+    // We want to set the initial page when shorts load.
+    var initialPageSet by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var initialPage by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+    
+    // Find index when shorts load
+    androidx.compose.runtime.LaunchedEffect(shorts, initialVideoId) {
+        if (!initialPageSet && shorts.isNotEmpty()) {
+            if (initialVideoId != null) {
+                val index = shorts.indexOfFirst { it.id == initialVideoId }
+                if (index != -1) {
+                    initialPage = index
+                }
+            }
+            initialPageSet = true
+        }
+    }
+
+    if (!initialPageSet) {
+        Box(modifier = Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
+
+    val pagerState = rememberPagerState(initialPage = initialPage, pageCount = { shorts.size })
 
     Surface(modifier = Modifier.fillMaxSize(), color = Color.Black) {
         if (shorts.isNotEmpty()) {

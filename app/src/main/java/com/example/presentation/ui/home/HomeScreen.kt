@@ -35,7 +35,7 @@ import com.example.domain.repository.VideoRepository
 fun HomeScreen(
     videoRepository: VideoRepository,
     authRepository: AuthRepository,
-    onVideoClick: (String) -> Unit,
+    onVideoClick: (Video) -> Unit,
     onProfileClick: () -> Unit = {},
     onSearchClick: () -> Unit = {}
 ) {
@@ -136,7 +136,7 @@ fun HomeScreen(
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp)
                     ) {
                         items(shorts) { video ->
-                            ShortVideoCard(video)
+                            ShortVideoCard(video = video, onClick = { onVideoClick(video) })
                         }
                     }
                 }
@@ -152,7 +152,7 @@ fun HomeScreen(
             }
 
             items(longs) { video ->
-                LongVideoCard(video, onClick = { onVideoClick(video.id) })
+                LongVideoCard(video, onClick = { onVideoClick(video) })
             }
         }
     }
@@ -181,9 +181,11 @@ fun CategoryChip(label: String, selected: Boolean) {
 }
 
 @Composable
-fun ShortVideoCard(video: Video) {
+fun ShortVideoCard(video: Video, onClick: () -> Unit = {}) {
     Card(
-        modifier = Modifier.size(112.dp, 176.dp), // Approx w-28 h-44
+        modifier = Modifier
+            .size(112.dp, 176.dp)
+            .clickable(onClick = onClick), // Approx w-28 h-44
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
